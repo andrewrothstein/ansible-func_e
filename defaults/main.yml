@@ -1,6 +1,6 @@
 ---
 # defaults file for func_e
-func_e_ver: 1.1.4
+func_e_ver: 1.6.0
 func_e_mirror: https://github.com/tetratelabs/func-e/releases/download
 func_e_arch_map:
   aarch64: arm64
@@ -52,3 +52,63 @@ func_e_checksums:
     linux_amd64: sha256:5ac7c0dbdef2c8122f83de860217674a3f88a72730beb06c8172600575c3717c
     # https://github.com/tetratelabs/func-e/releases/download/v1.1.4/func-e_1.1.4_windows_amd64.zip
     windows_amd64: sha256:041acfd10c0d006a37d0843270742a368fdf34e5fff5c5c2da5449f261d48df4
+  # https://github.com/tetratelabs/func-e/releases/download/v1.1.5/func-e_1.1.5_checksums.txt
+  '1.1.5':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.1.5/func-e_1.1.5_darwin_amd64.tar.gz
+    darwin_amd64: sha256:36b1b4a83f9e5a377876aa181c1cc66e091d79d31038069d76de41a65018ae8e
+    # https://github.com/tetratelabs/func-e/releases/download/v1.1.5/func-e_1.1.5_darwin_arm64.tar.gz
+    darwin_arm64: sha256:227abb3134e2ff0992a570e58e6cbc0d9cd7ac8951d63dfa98f009fec8159b1b
+    # https://github.com/tetratelabs/func-e/releases/download/v1.1.5/func-e_1.1.5_linux_arm64.tar.gz
+    linux_arm64: sha256:2561b6ab87044729b56a0ea5d5b9a67dca1c9af99be062940660ba665b4b670f
+    # https://github.com/tetratelabs/func-e/releases/download/v1.1.5/func-e_1.1.5_linux_amd64.tar.gz
+    linux_amd64: sha256:ff01fe3a37616fd12d249fcaa6004d1db02c9dcd478201f9bb8959ee0955dcec
+  # https://github.com/tetratelabs/func-e/releases/download/v1.2.0/func-e_1.2.0_checksums.txt
+  '1.2.0':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.2.0/func-e_1.2.0_darwin_amd64.tar.gz
+    darwin_amd64: sha256:512fcbcc8a662e8907408458df930a4eab7ac944bbf685a5df20635bfae91aaa
+    # https://github.com/tetratelabs/func-e/releases/download/v1.2.0/func-e_1.2.0_darwin_arm64.tar.gz
+    darwin_arm64: sha256:c9119ac161da657d30f8b19ffc4c6c3d35ada80756042954c9021f5fc91e8c45
+    # https://github.com/tetratelabs/func-e/releases/download/v1.2.0/func-e_1.2.0_linux_arm64.tar.gz
+    linux_arm64: sha256:b0dc23acf178e69ed13d0069585b312c07a3f07e9c221d9bbde9885c43d45b9c
+    # https://github.com/tetratelabs/func-e/releases/download/v1.2.0/func-e_1.2.0_linux_amd64.tar.gz
+    linux_amd64: sha256:d588d59aa97eef4f09f2f6a0f33d0a503ca5964a4c1a8809895c25795bf92399
+  # https://github.com/tetratelabs/func-e/releases/download/v1.3.0/func-e_1.3.0_checksums.txt
+  '1.3.0':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.3.0/func-e_1.3.0_darwin_amd64.tar.gz
+    darwin_amd64: sha256:c64592221e469d51633c0744b3dd1659726852f0333b4d2d6f328c377ccda791
+    # https://github.com/tetratelabs/func-e/releases/download/v1.3.0/func-e_1.3.0_darwin_arm64.tar.gz
+    darwin_arm64: sha256:504cf10c8e95b6944b94152446bba0c7c3262ecde9b06774aa5537867147f782
+    # https://github.com/tetratelabs/func-e/releases/download/v1.3.0/func-e_1.3.0_linux_arm64.tar.gz
+    linux_arm64: sha256:2a62d19bff9e6c62121f0433e3bdb96cc43199b643bd6142c082ab22cdc5a5f7
+    # https://github.com/tetratelabs/func-e/releases/download/v1.3.0/func-e_1.3.0_linux_amd64.tar.gz
+    linux_amd64: sha256:27b8a0af341ef730df4e41ea6e6dd4a0e29553534358d432e07653e2bc7d75f8
+  # https://github.com/tetratelabs/func-e/releases/download/v1.4.0/func-e_1.4.0_checksums.txt
+  '1.4.0':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.4.0/func-e_1.4.0_darwin_amd64.tar.gz
+    darwin_amd64: sha256:88f8279ea4b94bcfb0cfaa66e26e6f24a9d1d99cdbbf69256c500ae77d3d7171
+    # https://github.com/tetratelabs/func-e/releases/download/v1.4.0/func-e_1.4.0_darwin_arm64.tar.gz
+    darwin_arm64: sha256:3748e539db6071997beee9b3da955c4d6b45b44eeb4274cc26356dfc87df5577
+    # https://github.com/tetratelabs/func-e/releases/download/v1.4.0/func-e_1.4.0_linux_arm64.tar.gz
+    linux_arm64: sha256:c0cb8cfeeedd3c232e9849daa0ef5538870cf9802f7ba04424fcf193b2a7499d
+    # https://github.com/tetratelabs/func-e/releases/download/v1.4.0/func-e_1.4.0_linux_amd64.tar.gz
+    linux_amd64: sha256:b47cf591a579be4915f533113c4787b619d07b568b463fa3798b8a7dfa4f346c
+  # https://github.com/tetratelabs/func-e/releases/download/v1.5.0/func-e_1.5.0_checksums.txt
+  '1.5.0':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.5.0/func-e_1.5.0_darwin_amd64.tar.gz
+    darwin_amd64: sha256:c139dddf537a4e433d5e47e339b4a0b15d17148249d8bcfa29c1d7d00b1adee6
+    # https://github.com/tetratelabs/func-e/releases/download/v1.5.0/func-e_1.5.0_darwin_arm64.tar.gz
+    darwin_arm64: sha256:0c0063f71cd246885343613bdaef06fdcba22ab33361b4cf6065bf1106e1e0be
+    # https://github.com/tetratelabs/func-e/releases/download/v1.5.0/func-e_1.5.0_linux_arm64.tar.gz
+    linux_arm64: sha256:35baf8661e2f29232038696f805cc8df485ae7834a22ba14c1092560341bd112
+    # https://github.com/tetratelabs/func-e/releases/download/v1.5.0/func-e_1.5.0_linux_amd64.tar.gz
+    linux_amd64: sha256:6f4a1bcc3a04e88b6d9f2c71486d60e78fcfbe1a943eee508d99e867dbf7b1d6
+  # https://github.com/tetratelabs/func-e/releases/download/v1.6.0/func-e_1.6.0_checksums.txt
+  '1.6.0':
+    # https://github.com/tetratelabs/func-e/releases/download/v1.6.0/func-e_1.6.0_darwin_amd64.tar.gz
+    darwin_amd64: sha256:99bfeb90d591fe3f07694823bc7c7d48402736b645163b81bbc2aaf7343e2764
+    # https://github.com/tetratelabs/func-e/releases/download/v1.6.0/func-e_1.6.0_darwin_arm64.tar.gz
+    darwin_arm64: sha256:2258cac9f4a82d312d887790403e5dbd4a8f9752fa846945f799ccfd67db212e
+    # https://github.com/tetratelabs/func-e/releases/download/v1.6.0/func-e_1.6.0_linux_arm64.tar.gz
+    linux_arm64: sha256:b94c546e0043aadf72140de04bdc44d435ec490f260bd1576a336fd9c30a1f66
+    # https://github.com/tetratelabs/func-e/releases/download/v1.6.0/func-e_1.6.0_linux_amd64.tar.gz
+    linux_amd64: sha256:c009999f79bf04c80b0e6d8e8a85e1d8538cfddd51b3efb9cd1ab48b6ffdc52f
