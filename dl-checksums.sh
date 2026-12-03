@@ -1,43 +1,63 @@
 #!/usr/bin/env sh
 set -e
-DIR=~/Downloads
 MIRROR=https://github.com/tetratelabs/func-e/releases/download
+APP=func-e
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT INT TERM
+
+fail() {
+    echo "dl-checksums.sh: $*" >&2
+    exit 1
+}
 
 # https://github.com/tetratelabs/func-e/releases/download/v0.7.0/func-e_0.7.0_linux_amd64.tar.gz
 
+# dl <ver> <checksums file> <required|optional> <os> <arch> [archive type]
+# an optional platform that upstream did not publish for <ver> is skipped
+# (with a note on stderr); a required one aborts the script.
 dl() {
-    local ver=$1
-    local app=$2
-    local lchecksums=$3
-    local os=$4
-    local arch=$5
-    local archive_type=${6:-tar.gz}
+    local ver="$1"
+    local lchecksums="$2"
+    local need="$3"
+    local os="$4"
+    local arch="$5"
+    local archive_type="${6:-tar.gz}"
     local platform="${os}_${arch}"
-    local file="${app}_${ver}_${platform}.${archive_type}"
+    local file="${APP}_${ver}_${platform}.${archive_type}"
     local url="$MIRROR/v$ver/$file"
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $platform $(grep $file $lchecksums | awk '{print $1}')
+    local sum
+    # checksum file lists names as "dist/<file>"; match the exact basename
+    sum=$(awk -v f="$file" '{ n = $2; sub(/^\*/, "", n); sub(/^.*\//, "", n); if (n == f) print $1 }' "$lchecksums")
+    if [ -z "$sum" ] && [ "$need" = optional ]; then
+        echo "dl-checksums.sh: $file not published for $ver, skipping" >&2
+        return 0
+    fi
+    if ! printf '%s\n' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        fail "no valid sha256 for $file in ${APP}_${ver}_checksums.txt (got '$sum')"
+    fi
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$platform" "$sum"
 }
 
 dl_ver() {
-    local ver=$1
-    local app=$2
+    local ver="$1"
     # https://github.com/tetratelabs/func-e/releases/download/v0.7.0/func-e_0.7.0_checksums.txt
-    local url="$MIRROR/v$ver/${app}_${ver}_checksums.txt"
-    local lchecksums="$DIR/${app}_${ver}_checksums.txt"
-    if [ ! -e $lchecksums ];
-    then
-        curl -sSLf -o $lchecksums $url
-    fi
+    local url="$MIRROR/v$ver/${APP}_${ver}_checksums.txt"
+    local lchecksums="$DIR/${APP}_${ver}_checksums.txt"
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lchecksums" "$url" \
+        || fail "unable to download $url"
 
-    printf "  # %s\n" $url
-    printf "  '%s':\n" $ver
+    printf "  # %s\n" "$url"
+    printf "  '%s':\n" "$ver"
 
-    dl $ver $app $lchecksums darwin amd64
-    dl $ver $app $lchecksums darwin arm64
-    dl $ver $app $lchecksums linux arm64
-    dl $ver $app $lchecksums linux amd64
-    dl $ver $app $lchecksums windows amd64 zip
+    dl "$ver" "$lchecksums" required darwin amd64
+    dl "$ver" "$lchecksums" required darwin arm64
+    dl "$ver" "$lchecksums" required linux arm64
+    dl "$ver" "$lchecksums" required linux amd64
+    # upstream stopped publishing windows builds after 1.1.4
+    dl "$ver" "$lchecksums" optional windows amd64 zip
 }
 
-dl_ver ${1:-1.1.4} func-e
+for v in "${@:-1.6.0}"; do
+    dl_ver "$v"
+done
