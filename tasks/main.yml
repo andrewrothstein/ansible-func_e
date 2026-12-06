@@ -1,4 +1,10 @@
 ---
+- name: Installing andrewrothstein.alpineglibcshim
+  ansible.builtin.include_role:
+    name: andrewrothstein.alpineglibcshim
+  vars:
+    # these binaries need a real glibc; gcompat is not enough
+    alpine_glibc_shim_provider: sgerrand
 - name: Installing andrewrothstein.unarchivedeps
   ansible.builtin.include_role:
     name: andrewrothstein.unarchivedeps
